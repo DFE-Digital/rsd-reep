@@ -1,0 +1,37 @@
+{% extends "sprint-9/layouts/main-layout-delivery-officers-separate-engagement-types.html" %}
+
+{% set pageName="Engagement details" %}
+{% set currentNav = "strategic-conversations" %}
+{% set engagementTypes = {
+  "rg-visit": "RG visit",
+  "strategic-conversation": "Strategic conversation",
+  "others": "Others"
+} %}
+
+{% block content %}
+
+<a href="/sprint-9/task-engagement-details" class="govuk-back-link">Back</a>
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">Engagement details</h1>
+
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Engagement type</dt>
+            <dd class="govuk-summary-list__value">{{ engagementTypes[data.engagementType] or "Not selected" }}</dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="/sprint-9/task-engagement-details">
+                Change<span class="govuk-visually-hidden"> engagement type</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </main>
+</div>
+
+{% endblock %}
